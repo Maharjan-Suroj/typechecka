@@ -1,0 +1,27 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body{
+    height: 100vh;
+    --bg:#111827;
+    background-color: var(--bg);
+    color: contrast-color(var(--bg));
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.8;
+    display: flex;
+    justify-content: center;
+    text-align: start;
+    align-items: center;
+}
+.wrapper{
+    --bg: beige;
+    background-color: var(--bg);
+    color: contrast-color(var(--bg));
+    padding: 50px;
+    font-size: 3rem;
+    font-weight: bold;
+    border-radius: 18px;
+    border: 1px solid blueviolet;
+}
