@@ -24,4 +24,15 @@ body{
     font-weight: bold;
     border-radius: 18px;
     border: 1px solid blueviolet;
+    display: flex;
+    flex-direction: column;
+}
+#target{
+    font-size: 100px;
+}
+#word{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
 }

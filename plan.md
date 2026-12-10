@@ -7,3 +7,27 @@ but lets js make a html skeletion and pray and sprinkle css
 javascript is for laterrrrrrrrrr
 
 LET ME COOOOK 
+
+damn its december 5 
+
+completed  html css to display the words and continer tiemr wpm and stuff
+
+december 6-7
+
+tried javascript my brain is fried but managed to get the letters do display and console also says whateveer key i 
+type down nice.
+added green for correct and red for wrong.
+but still too much left
+
+
+december 10
+
+redemption arc
+i watch yt video dont understand but still watch
+somhhow make with help of a google and reseacrch :) 
+letters display
+timer works
+wpm works
+
+but it looks ugly rn
+plus it only diplays the alphabets a to z for now nothing random or even sentences
