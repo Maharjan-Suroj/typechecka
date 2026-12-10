@@ -19,7 +19,7 @@ body{
     --bg: beige;
     background-color: var(--bg);
     color: contrast-color(var(--bg));
-    padding: 50px;
+    padding: 80px;
     font-size: 3rem;
     font-weight: bold;
     border-radius: 18px;

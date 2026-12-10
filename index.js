@@ -67,6 +67,7 @@ document.addEventListener("keydown", (event) => {
         currentindex++;
         correctChars++;
         updatewpm();
+        updateDisplay();
 
         if (currentindex >= letters.length) {
             currentindex = 0;
