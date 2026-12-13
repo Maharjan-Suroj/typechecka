@@ -31,3 +31,20 @@ wpm works
 
 but it looks ugly rn
 plus it only diplays the alphabets a to z for now nothing random or even sentences
+
+DECEMBER 13 
+my god so much changeS LIKE SO MUCH MY GOD. my back hurts
+
+displays words the ui doesnt break randomly.
+space backspace also works
+
+added reset button and tab also resets
+changed the display from flex to inline
+
+everything seems to be working.
+only big copy pasta was the blinking cursor.
+
+animations are also good everything looks good.
+
+still looks ugly rn need to give the site a entire makeover but that for a bit later 🙏🙏
+atleast a good functional wpm tester i got
