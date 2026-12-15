@@ -9,7 +9,7 @@ body {
   padding: clamp(16px, 3vw, 32px);
   min-height: 100dvh;
   overflow-x: hidden;
-  --bg: #111827;
+  --bg: hsl(221, 39%, 11%);
   background-color: var(--bg);
   color: contrast-color(var(--bg));
   font-family: Arial, Helvetica, sans-serif;
@@ -23,14 +23,15 @@ body {
 .wrapper {
   width: min(100%, 1100px);
   margin-top: clamp(48px, 6vh, 72px);
-  --bg: beige;
+  --bg: hsl(220, 39%, 25%);
   background-color: var(--bg);
   color: contrast-color(var(--bg));
   padding: clamp(24px, 4vw, 64px);
   font-size: clamp(1.35rem, 2.5vw, 3rem);
   font-weight: bold;
   border-radius: 18px;
-  border: 1px solid blueviolet;
+  border: 1px solid rgb(34, 29, 38);
+  box-shadow: 4px 4px 10px hsl(220, 59%, 41%);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -49,7 +50,7 @@ body {
   flex-wrap: wrap;
   justify-content: center;
   gap: clamp(6px, 1vw, 12px);
-  overflow-y: auto;
+  overflow-y: hidden;
   width: 100%;
   max-height: clamp(140px, 32vh, 320px);
 }
@@ -70,6 +71,8 @@ body {
   transform: scale(1.1);
 }
 
+
+
 #word span {
   transition: color 0.12s ease;
 }
@@ -89,4 +92,15 @@ body {
   50% {
     opacity: 0;
   }
+}
+
+.wpm{
+  background: linear-gradient(135deg, blueviolet, red);
+  background-clip: text;
+  color: transparent;
+}
+#timer{
+  background: linear-gradient(135deg, red, blueviolet);
+  background-clip: text;
+  color: transparent;
 }

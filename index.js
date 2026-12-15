@@ -87,7 +87,7 @@ wordEl.appendChild(currentWordWrap);
 
 const activewords = [];
 
-for(let i=1; i<=50; i++){
+for(let i=1; i<=150; i++){
     const randomWords = wordsBank[Math.floor(Math.random() * wordsBank.length)];
     activewords.push(randomWords);
 }
@@ -120,7 +120,7 @@ function updateDisplay(){
         span.style.textDecoration = idx === currentindex ? "underline" : "none";
         if(idx === currentindex){
             span.appendChild(caret);
-            span.scrollIntoView({ block: "nearest" , inline: "nearest"});
+            span.scrollIntoView({behavior:"instant", block: "center" , inline: "center"});
         }
         else if(span.contains(caret)){
             span.removeChild(caret);
