@@ -1,0 +1,17 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: clamp(16px, 3vw, 32px);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  --bg: hsl(221, 39%, 11%);
+  background-color: var(--bg);
+  color: contrast-color(var(--bg));
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.3;
+}
