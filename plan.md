@@ -48,3 +48,13 @@ animations are also good everything looks good.
 
 still looks ugly rn need to give the site a entire makeover but that for a bit later 🙏🙏
 atleast a good functional wpm tester i got
+
+decem 17
+
+Made the Ui much cleaner doesnt look very ugly looks only slightly
+ugly now
+
+and thinking of creating a New page to display results
+just starterd the Html file and a bit of style but idk what to do
+BUT
+LETSS COOK

@@ -179,10 +179,21 @@ document.addEventListener("keydown", (event) => {
             updatewpm();
             timerEl.textContent = starttime;
             if (starttime <= 0) {
-                clearInterval(timerstart);
-                timerstart = null;
-                startTimeMs = null;
-                timerEl.textContent = "Time sakyo!";
+                const finalwpm = Number(wpmEL.textContent) || 0;
+                const accuracy = currentindex > 0 ? Math.round((correctChars / currentindex) * 100) : 0;
+
+                    localStorage.setItem("TypingResult" , JSON.stringify({
+                    wpm: finalwpm,
+                    accuracy,
+                    correctChars,
+                    TotalType: currentindex,
+                    duration: 30,
+                    TestType: "English"
+    }));
+            clearInterval(timerstart);
+             timerstart = null;
+             startTimeMs = null;
+            window.location.href = "result.html";
             }
         }, 1000);
     }
@@ -215,3 +226,21 @@ document.addEventListener("keydown", (event) => {
 document.getElementById("Reset-btn").addEventListener("click", () => {
     location.reload();
 });
+
+if(starttime <= 0){
+    const finalwpm = Number(wpmEL.textContent) || 0;
+    const accuracy = currentindex > 0 ? Math.round((correctChars / currentindex) * 100) : 0;
+
+    localStorage.setItem("TypingResult" , JSON.stringify({
+        wpm: finalwpm,
+        accuracy,
+        correctChars,
+        TotalType: currentindex,
+        duration: 30,
+        TestType: "English"
+    }));
+    clearInterval(timerstart);
+    timerstart = null;
+    startTimeMs = null;
+    window.location.href = "result.html";
+}   
