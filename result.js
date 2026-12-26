@@ -1,7 +1,42 @@
-const accuracyEl = document.getElementById("accuracy");
+const raw = localStorage.getItem("TypingResult");
+const result = raw ? JSON.parse(raw) : null;
 
-function updateaccuracy(){
-    const accuracy = (correctChars/currentindex) * 100;
-    accuracyEl.textContent = accuracy;
+if (raw) {
+
+  const totalTyped = Number(result.TotalType) || 0;
+  const correctChars = Number(result.correctChars) || 0;
+  const incorrectChars = Math.max(0, totalTyped - correctChars);
+
+  document.getElementById("wpm").textContent = result.wpm ?? "---";
+  document.getElementById("accuracy").textContent = result.accuracy ?? "---";
+  document.getElementById("total").textContent = totalTyped;
+  document.getElementById("Correct").textContent = correctChars;
+  document.getElementById("inCorrect").textContent = incorrectChars;
 }
-updateaccuracy();
+
+document.addEventListener("keydown",(event) =>{
+    if(event.key === "Tab"){
+        event.preventDefault();
+        window.location.href = "index.html";
+        return;
+    }
+})
+
+function headingchange(result){
+    const Heading = document.getElementById("myH1");
+    
+    if(!Heading || !result) return;
+
+    const wpm = Number(result.wpm);
+    if (wpm < 40) {
+    Heading.textContent = "Bro was typing with elbows";
+  } else if (wpm < 60) {
+    Heading.textContent = "Damn you slow ash";
+  } else if (wpm < 85) {
+    Heading.textContent = "Okay you lowk quick with it";
+  } else {
+    Heading.textContent = "Okay calm down keyboard warrior";
+  }
+}
+
+headingchange(result);

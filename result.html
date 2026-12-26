@@ -7,22 +7,34 @@
     <link rel="stylesheet" href="result.css">
 </head>
 <body>
-    <h1>Here lies the Result page lol</h1>
+    <h1 id="myH1">Here lies the Result page lol</h1>
     <div class="resultBox">
-        <div class="WpmDisplay">
-            <span>WPM:</span>
-            <span id="wpm">---</span>
+        <div class="mainstats">
+
+            <div class="WpmDisplay">
+                <span>WPM:</span>
+                <span id="wpm">---</span>
+            </div>
+            <div class="AccuracyDisplay">
+                <Span>Accuracy:</Span>
+                <span id="accuracy">---</span>%
+            </div>
+            <div class="TestType">
+                <span>Test Type:</span>
+                <span>English</span>
+                <span>30 Seconds</span>
+            </div>
         </div>
-        <div class="AccuracyDisplay">
-            <Span>Accuracy:</Span>
-            <span id="accuracy">---</span>
-        </div>
-        <div class="TestType">
-            <span>Test Type:</span>
-            <span>English</span>
-            <span>30 Seconds</span>
+        <div class="moreinfo">
+            <span>Total Typed:</span>
+            <span id="total">---</span>
+            <span>Correct characters:</span>
+            <span id="Correct">---</span>
+            <span>Incorrect characters:</span>
+            <span id="inCorrect">---</span>
         </div>
     </div>
+    <h3>Hit tab to restart</h3>
     <script src="result.js"></script>
 </body>
 </html>
