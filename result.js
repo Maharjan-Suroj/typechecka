@@ -6,13 +6,14 @@ if (raw) {
   const totalTyped = Number(result.TotalType) || 0;
   const correctChars = Number(result.correctChars) || 0;
   const incorrectChars = Math.max(0, totalTyped - correctChars);
-
+  
   document.getElementById("wpm").textContent = result.wpm ?? "---";
   document.getElementById("accuracy").textContent = result.accuracy ?? "---";
   document.getElementById("total").textContent = totalTyped;
   document.getElementById("Correct").textContent = correctChars;
   document.getElementById("inCorrect").textContent = incorrectChars;
 }
+document.getElementById("Best").textContent = localStorage.getItem("BestWpm") || 0;
 
 document.addEventListener("keydown",(event) =>{
     if(event.key === "Tab"){
@@ -30,9 +31,9 @@ function headingchange(result){
     const wpm = Number(result.wpm);
     if (wpm < 40) {
     Heading.textContent = "Bro was typing with elbows";
-  } else if (wpm < 60) {
+  } else if (wpm < 50) {
     Heading.textContent = "Damn you slow ash";
-  } else if (wpm < 85) {
+  } else if (wpm < 80) {
     Heading.textContent = "Okay you lowk quick with it";
   } else {
     Heading.textContent = "Okay calm down keyboard warrior";
