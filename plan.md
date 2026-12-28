@@ -63,7 +63,7 @@ december 28
 
 It's actually done.
 - Finished the results page with character breakdown, Best WPM, and score-based headings
-- Added a completion sound effect (thanks to finance minister for bullying me into it)
+- Added a completion sound effect 
 - Made mobile keyboards actually pop up with the hidden input trick
 - Updated the README and shipped it live: https://maharjan-suroj.github.io/typechecka/
 
