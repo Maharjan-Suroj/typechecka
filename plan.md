@@ -58,3 +58,13 @@ and thinking of creating a New page to display results
 just starterd the Html file and a bit of style but idk what to do
 BUT
 LETSS COOK
+
+december 28
+
+It's actually done.
+- Finished the results page with character breakdown, Best WPM, and score-based headings
+- Added a completion sound effect (thanks to finance minister for bullying me into it)
+- Made mobile keyboards actually pop up with the hidden input trick
+- Updated the README and shipped it live: https://maharjan-suroj.github.io/typechecka/
+
+End of the road for this one. We cooked.
