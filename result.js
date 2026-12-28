@@ -38,6 +38,9 @@ function headingchange(result){
   } else {
     Heading.textContent = "Okay calm down keyboard warrior";
   }
+  
+  const completesound = new Audio("yay.mp3");
+  completesound.play();
 }
 
 headingchange(result);

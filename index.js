@@ -22,6 +22,13 @@ wordEl.appendChild(currentWordWrap);
 
 const activewords = [];
 
+const mobileInput = document.getElementById("mobileInput");
+const typingArea = document.querySelector(".words") || wordEl;
+
+typingArea?.addEventListener("pointerdown", () => {
+    mobileInput?.focus();
+});
+
 for (let i = 1; i <= 150; i++) {
     const randomWords = wordsBank[Math.floor(Math.random() * wordsBank.length)];
     activewords.push(randomWords);
@@ -32,7 +39,6 @@ const targetchars = activewords.join(" ").split("");
 const letterSpans = targetchars.map((char) => {
     const span = document.createElement("span");
     span.textContent = char === " " ? "\u00A0" : char;
-    
 
     if (char === " ") {
         wordEl.appendChild(span);
@@ -77,73 +83,66 @@ function updatewpm() {
     wpmEL.textContent = Math.round((correctChars / 5) / (elapsedSeconds / 60));
 }
 
-document.addEventListener("keydown", (event) => {
-    if (event.key === "Tab") {
-        event.preventDefault();
-        location.reload();
-        return;
-    }
+function startTimerIfNeeded() {
+    if (timerstart) return;
 
-    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    startTimeMs = Date.now();
+    timerEl.textContent = starttime;
 
-    if (starttime <= 0) return;
-
-    if (event.key === "Backspace") {
-        event.preventDefault();
-        if (currentindex > 0) {
-            currentindex--;
-            const prevSpan = letterSpans[currentindex];
-            if (prevSpan.style.color === "limegreen") {
-                correctChars--;
-            }
-            prevSpan.style.color = "";
-            updateDisplay();
-            updatewpm();
-        }
-        return;
-    }
-
-    if (event.key === " ") {
-        event.preventDefault();
-    }
-    if (event.key.length > 1) return;
-
-    if (!timerstart) {
-        startTimeMs = Date.now();
+    timerstart = setInterval(() => {
+        starttime = Math.max(0, 30 - Math.floor((Date.now() - startTimeMs) / 1000));
+        updatewpm();
         timerEl.textContent = starttime;
 
-        timerstart = setInterval(() => {
-            starttime = Math.max(0, 30 - Math.floor((Date.now() - startTimeMs) / 1000));
-            updatewpm();
-            timerEl.textContent = starttime;
-            if (starttime <= 0) {
-                const finalwpm = Number(wpmEL.textContent) || 0;
-                const accuracy = currentindex > 0 ? Math.round((correctChars / currentindex) * 100) : 0;
-                
-                if (finalwpm > Number(localStorage.getItem("BestWpm"))) {
-                    localStorage.setItem("BestWpm", finalwpm);
-                }
+        if (starttime <= 0) {
+            const finalwpm = Number(wpmEL.textContent) || 0;
+            const accuracy = currentindex > 0 ? Math.round((correctChars / currentindex) * 100) : 0;
 
-                    localStorage.setItem("TypingResult" , JSON.stringify({
-                    wpm: finalwpm,
-                    accuracy,
-                    correctChars,
-                    TotalType: currentindex,
-                    duration: 30,
-                    TestType: "English"
-    }));
-            clearInterval(timerstart);
-             timerstart = null;
-             startTimeMs = null;
-            window.location.href = "result.html";
+            mobileInput?.blur();
+
+            if (finalwpm > Number(localStorage.getItem("BestWpm"))) {
+                localStorage.setItem("BestWpm", finalwpm);
             }
-        }, 1000);
+
+            localStorage.setItem("TypingResult", JSON.stringify({
+                wpm: finalwpm,
+                accuracy,
+                correctChars,
+                TotalType: currentindex,
+                duration: 30,
+                TestType: "English"
+            }));
+
+            clearInterval(timerstart);
+            timerstart = null;
+            startTimeMs = null;
+            window.location.href = "result.html";
+        }
+    }, 1000);
+}
+
+function handleBackspace() {
+    if (currentindex <= 0) return;
+
+    currentindex--;
+    const prevSpan = letterSpans[currentindex];
+    if (prevSpan.style.color === "limegreen") {
+        correctChars--;
     }
+    prevSpan.style.color = "";
+    updateDisplay();
+    updatewpm();
+}
+
+function handleCharacter(key) {
+    if (starttime <= 0 || key.length !== 1) return;
+
+    startTimerIfNeeded();
 
     const activeSpan = letterSpans[currentindex];
-    const isSpaceMatch = event.key === " " && activeSpan.textContent === "\u00A0";
+    const isSpaceMatch = key === " " && activeSpan.textContent === "\u00A0";
 
-    if (event.key === activeSpan.textContent || isSpaceMatch) {
+    if (key === activeSpan.textContent || isSpaceMatch) {
         target.style.color = "limegreen";
         activeSpan.style.color = "limegreen";
         currentindex++;
@@ -163,6 +162,41 @@ document.addEventListener("keydown", (event) => {
 
     updatewpm();
     updateDisplay();
+}
+
+mobileInput?.addEventListener("input", (e) => {
+    if (e.inputType === "deleteContentBackward") {
+        handleBackspace();
+    } else if (e.data) {
+        for (const ch of e.data) {
+            handleCharacter(ch);
+        }
+    }
+    mobileInput.value = "";
+});
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Tab") {
+        event.preventDefault();
+        location.reload();
+        return;
+    }
+
+    if (event.target === mobileInput) return;
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (starttime <= 0) return;
+
+    if (event.key === "Backspace") {
+        event.preventDefault();
+        handleBackspace();
+        return;
+    }
+
+    if (event.key === " ") {
+        event.preventDefault();
+    }
+
+    handleCharacter(event.key);
 });
 
 document.getElementById("Reset-btn").addEventListener("click", () => {
