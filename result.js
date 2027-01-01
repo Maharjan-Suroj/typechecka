@@ -23,6 +23,9 @@ document.addEventListener("keydown",(event) =>{
     }
 })
 
+const completesound = new Audio("yay.mp3");
+  completesound.play();
+  
 function headingchange(result){
     const Heading = document.getElementById("myH1");
     
